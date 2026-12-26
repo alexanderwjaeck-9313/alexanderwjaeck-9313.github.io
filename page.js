@@ -48,7 +48,7 @@
     const info = await CAD.load('ab'); let m, glass = true;
     const tags = [];
     const s = await CAD.stage($('brake'), {
-      fov: 26, view: [14, 13, 0], floor: '#50555c', key: 9, sun: 1.3, fill: 1.1, turn: 'Air brake model. Use the arrow keys to turn it.',
+      fov: 26, view: [14, 13, 0], floor: '#50555c', key: 9, sun: 1.3, fill: 1.1, turn: 'Air brake model. Use the arrow keys to rotate it.',
       dist: (w, h) => 500 * Math.max(1, .98 / (w / h)),
       after: api => { api.el.classList.toggle('turned', Math.abs(api.v.yaw - 14) > 28 || Math.abs(api.v.pitch - 13) > 22); CAD.leaders(api, $('brake').querySelector('.lead'), tags); },
       setup() {
@@ -65,7 +65,7 @@
     const shell = m.parts.filter(p => p.name === 'Casing')[0], range = $('angle');
     const set = () => {
       const a = +range.value; CAD.wings(m.parts, a); $('o-angle').textContent = `${a % 1 ? a.toFixed(1) : a}°`;
-      $('o-turns').textContent = a ? `At ${a % 1 ? a.toFixed(1) : a}°, each worm has made ${(a / 11.25).toFixed(1)} turns and the motor has made ${Math.round(a * 432.6 / 360)}.` : 'At 0° the wings sit flush with the body.';
+      $('o-turns').textContent = a ? `At ${a % 1 ? a.toFixed(1) : a}°, each worm has turned ${(a / 11.25).toFixed(1)} times and the motor ${Math.round(a * 432.6 / 360)} times.` : 'At 0°, the wings sit flush with the body.';
       s.draw();
     };
     range.addEventListener('input', set); set();
