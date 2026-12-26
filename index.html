@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Jaeck, mechanical engineering portfolio</title>
+<meta name="description" content="Rocket air brakes and a recovery bay you can turn in 3D, plus inspection automation and an Arduino flight simulator. Mechanical engineering at the University of Florida.">
+<meta property="og:title" content="Alexander Jaeck, mechanical engineering portfolio">
+<meta property="og:description" content="Rocket air brakes and a recovery bay you can turn in 3D, plus inspection automation and an Arduino flight simulator. Mechanical engineering at the University of Florida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexanderwjaeck-9313.github.io/">
+<meta property="og:image" content="https://alexanderwjaeck-9313.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="top" class="hero blue">
+  <div class="stage" id="rocket"><img class="still" src="img/still-rocket.webp" alt=""></div>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#air-brakes">Air brakes</a><a href="#recovery">Recovery</a><a href="#inspection">Inspection</a><a href="#simulator">Simulator</a><a href="#timeline">CAD timeline</a><a href="#background">Background</a>
+  </nav>
+  <h1>Alexander<br>Jaeck</h1>
+  <div class="intro">
+    <p>Mechanical engineering at the University of Florida, class of 2029. I design mechanisms, run the numbers before anything gets made, and write scripts for the slow parts.</p>
+    <p><b>Summer 2027:</b> Inspection Engineering Intern at GE Aerospace.</p>
+    <p class="go"><a class="btn" href="#air-brakes">See the work</a><a class="btn line" href="https://www.linkedin.com/in/alexander-jaeck">LinkedIn</a></p>
+  </div>
+  <p class="cap">Our group’s 70 mm project rocket, drawn from the SOLIDWORKS files with the air brakes open. I did the air brakes and the recovery bay. Teammates did the thrust structure and fins.</p>
+</header>
+
+<main>
+<section id="air-brakes" class="band black">
+  <div class="head">
+    <h2>Air brakes for a rocket that flies too high</h2>
+    <p>In OpenRocket, the rocket coasts to 3,183 m on its own. The target was 3,000 m. After burnout, four wings hinge out of the body and add the drag that takes off the difference. I was responsible engineer for them on our group’s rocket in Florida Rocket Lab’s fall 2026 new-member design project.</p>
+  </div>
+  <div class="split">
+    <figure class="view">
+      <div class="stage tall" id="brake"><img class="still" src="img/still-brake.webp" alt="Air brake with four wings open around a gear train">
+        <svg class="lead" aria-hidden="true"></svg>
+        <span class="tag" id="t-wing" style="right:2%;top:26%">Wing</span>
+        <span class="tag" id="t-worm" style="left:2%;top:14%">Worm</span>
+        <span class="tag" id="t-prim" style="left:2%;top:66%">Primary gear</span>
+        <span class="tag" id="t-head" style="right:2%;top:68%">Gearhead</span>
+      </div>
+      <figcaption>
+        <label for="angle">Wing angle</label>
+        <input type="range" id="angle" min="0" max="65" step="0.5" value="65">
+        <output id="o-angle" for="angle">65°</output>
+        <button type="button" id="shell" aria-pressed="false">Solid casing</button>
+      </figcaption>
+      <p class="note"><span id="o-turns">At 65°, each worm has made 5.8 turns and the motor has made 78.</span> Drag the model to turn it.</p>
+    </figure>
+    <div class="text">
+      <h3>How it works</h3>
+      <p>One motor drives a planetary gearhead, and the gearhead turns the primary gear. That spins four smaller gears, each with a worm on its shaft. Each worm turns a slice of a gear built into its wing’s hinge.</p>
+      <p>One motor drives all four, so the wings always open by the same amount. Air can’t push a worm backward either, so the wings stay where they are if the power drops.</p>
+      <h3>Where it stands</h3>
+      <p>I presented it at our preliminary design review on November 7, 2026. It’s a design on paper so far. It hasn’t been built or flown.</p>
+    </div>
+  </div>
+  <div class="found">
+    <h3>What the calculations caught</h3>
+    <p>Safety factor is the strength of a part divided by the load on it. The project minimum was 1.5. After these fixes the lowest one in the air brakes is 1.61, at the hinge pin.</p>
+    <table class="stack">
+      <thead><tr><th>Problem</th><th>Before</th><th>After</th><th>What I changed</th></tr></thead>
+      <tbody>
+        <tr><td>The motor was far too weak</td><td class="n">0.14</td><td class="n hit">1.78</td><td>Added a 15:1 planetary gearhead between the motor and the gears.</td></tr>
+        <tr><td>Worm thrust went into a bearing that couldn’t take it</td><td class="n">0.14</td><td class="n hit">3.36</td><td>Gave each worm its own thrust bearing.</td></tr>
+        <tr><td>The wings came up short on drag</td><td class="n">10% short</td><td class="n hit">Target met</td><td>Widened each wing from 70° to 80° of the body. They make 125.8 N against a 125.35 N target.</td></tr>
+        <tr><td>Opening at burnout would overload the worm shafts</td><td class="n">0.35</td><td class="n hit">1.5 or more</td><td>Made a lockout part of the design: the wings stay shut until air pressure drops below 10 kPa.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="recovery" class="band silver">
+  <div class="head">
+    <h2>One parachute doing the job of two</h2>
+    <p>Rockets usually drop a small parachute first and a big one near the ground. Our recovery tube only had room for one. So it comes out bundled at the top of the flight, falls at about 30 m/s, and opens near 300 m when a line cutter frees it. It lands at 8.75 m/s, under the 10 m/s limit.</p>
+  </div>
+  <div class="scroll bay" tabindex="0" role="group" aria-label="Side view of the recovery bay with labels"><div id="bay"><img src="img/bay.webp" width="2400" height="250" alt="See-through side view from nose cone to charge bulkhead"></div></div>
+  <div class="split flip">
+    <div class="text">
+      <h3>Everything is sized to one number</h3>
+      <p>When the parachute opens it pulls with 1,358 N. I checked every link between the parachute and the rocket against that load.</p>
+      <p>Two parts didn’t make it. The first U-bolts came out at a safety factor of 1.39, so I switched to forged eyebolts at 1.64. The stainless bulkhead screws came out at 1.37, and class 10.9 screws brought that to 6.21.</p>
+      <h3>Getting the nose off</h3>
+      <p>Two nylon pins hold the nose on with 312 N. I sized the black powder charge, 0.73 g, to push with 637 N, about twice what the pins can hold.</p>
+      <p>There are two charges and two line cutters, split between two altimeters. If one side fails, the other still gets the parachute out and open.</p>
+    </div>
+    <figure><img class="cut" src="img/bulkhead.webp" width="1196" height="1283" loading="lazy" alt="Round aluminum bulkhead with a forged eyebolt between two charge wells">
+      <figcaption class="note">The charge bulkhead: a forged eyebolt between two black powder wells.</figcaption></figure>
+  </div>
+</section>
+
+<section id="inspection" class="band blue">
+  <div class="head">
+    <h2>180+ measurement studies, run by a script</h2>
+    <p>I spent summer 2026 as an operations intern at Advanced Inspection Services in Plymouth, Minnesota. They measure precision parts for a living.</p>
+  </div>
+  <div class="three">
+    <div><h3>The studies</h3><p>A gage R&amp;R study tells you how much of the variation in a measurement comes from the gage and the person using it, instead of the part. Running them by hand was slow. I wrote a Python script that runs them in Minitab, checked it against manual runs, and cut the analysis time by about 90%.</p></div>
+    <div><h3>The paperwork</h3><p>I built an offline tool that generates work instructions, using AI coding tools, and it cut prep time by about 80%. I also wrote a Python pipeline that turns equipment trace records into one clean dataset, and converted about 230 pages of training documents to LaTeX.</p></div>
+    <div><h3>The parts</h3><p>I inspected precision parts from GD&amp;T drawings on vision, touch-probe and laser-scanning machines. I was also one of three operators for the gage studies on a new measurement system.</p></div>
+  </div>
+  <p class="note">No screenshots here, because the work belongs to AIS.</p>
+</section>
+
+<section id="simulator" class="photo">
+  <figure><img src="img/arduino.webp" width="952" height="952" loading="lazy" alt="Arduino Uno wired to a breadboard with a joystick, a servo and an LCD that reads Tgt 3000m"></figure>
+  <div class="text">
+    <h2>A rocket flight on my desk</h2>
+    <p>I wanted to learn how simulations and control loops work, so I built a small one from an Arduino starter kit. The board flies a simulated rocket in real time, the screen shows the flight, and the blue servo stands in for the air brakes.</p>
+    <p>It was my first electronics project. I got to find out what happens when an LCD is wired one hole off, a joystick has no ground, and the power rail is on 3.3 V instead of 5 V.</p>
+    <p>I wrote the starting flight code with AI help. The controller that decides when to open the brakes is the part I’m writing myself, in C++.</p>
+  </div>
+</section>
+
+<section id="timeline" class="band plain">
+  <div class="head">
+    <h2>From a class project to rocket air brakes in seven months</h2>
+    <p>I took my CAD class in spring 2026. This is the work that came out of it, and what I moved on to that fall.</p>
+  </div>
+  <ol class="time">
+    <li>
+      <div class="shot"><img src="img/still-straw.webp" width="491" height="649" alt="CAD model of the straw dispenser, pulled apart"></div>
+      <p class="when">April 2026</p>
+      <h3>Class final: a straw dispenser</h3>
+      <p>It holds about 100 straws and hands out one at a time. I got stuck modeling my first idea, so I started over with a simpler slotted rotor and finished it: nine different parts and 11 drawing sheets. I passed the CSWA exam the same month.</p>
+    </li>
+    <li>
+      <div class="shot"><img src="img/concept.webp" width="315" height="575" alt="CAD model of a plain tube with openings cut around the middle"></div>
+      <p class="when">October 2026</p>
+      <h3>My first air brake concept</h3>
+      <p>A servo inside the rocket’s tube, with openings cut around it for the brakes.</p>
+    </li>
+    <li>
+      <div class="shot"><img src="img/still-brake.webp" width="545" height="684" alt="CAD model of the final air brake with its wings open"></div>
+      <p class="when">November 2026</p>
+      <h3>The air brakes at design review</h3>
+      <p>One motor opens four wings through a gearhead, gears and worms, all inside a 70 mm rocket. It has 18 different parts, 60 in all. <a href="#air-brakes">Turn the model</a></p>
+    </li>
+  </ol>
+</section>
+
+<section id="background" class="band black">
+  <div class="head"><h2>Background</h2></div>
+  <dl>
+    <div><dt>Education</dt><dd><b>University of Florida</b>, B.S. Mechanical Engineering, expected May 2029. GPA 3.52. Dean’s List, UF Engineering Scholarship, Phi Eta Sigma.</dd></div>
+    <div><dt>Next</dt><dd><b>GE Aerospace</b>, Inspection Engineering Intern, Cincinnati, summer 2027.</dd></div>
+    <div><dt>Engineering teams</dt><dd><p><b>Florida Rocket Lab</b>, Vehicle Engineer, fall 2026 to now. 354 people applied that fall and 98 made the team. I’m now working on the pointing mechanism for a ground-station antenna.</p><p><b>ASME</b> robotic arm team, spring 2026. I designed and 3D printed parts in Fusion.</p></dd></div>
+    <div><dt>Certifications</dt><dd>SOLIDWORKS CSWA. GD&amp;T Intermediate Principles, and Intro to Mechanical Drawings and GD&amp;T, from the International Institute of GD&amp;T.</dd></div>
+    <div><dt>Tools</dt><dd>SOLIDWORKS, Fusion, GD&amp;T (ASME Y14.5), OpenRocket, Excel, Minitab, Python, C++ on Arduino, LaTeX, FDM 3D printing.</dd></div>
+    <div><dt>Leading people</dt><dd><p><b>Elm Creek Park Reserve</b>, shift supervisor, seasonal since 2023. I’ve trained well over 30 ski and snowboard instructors and overseen hundreds of lessons. The instructors are different every season, so I’m always getting a new group ready to teach. I’ve also been the lead at the swim pond for more than one season, supervising over 20 staff who sold memberships and concessions, and handling the nightly deposits.</p><p><b>Gator Grill Club</b>, board member. Starting spring 2027, I manage our grill masters, the next generation of the club. That means recruiting them, deciding who works which event, and building the kind of group people want to stay in. I also run transport, setup and teardown for events that serve 500+ meals to Gainesville residents in need.</p></dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="band blue">
+  <h2>Want to talk about any of this?</h2>
+  <p>Email me or message me on LinkedIn. I’m happy to walk through the calculations behind anything on this page.</p>
+  <p class="go"><a class="btn" href="mailto:alexanderwjaeck@gmail.com">alexanderwjaeck@gmail.com</a><a class="btn line" href="https://www.linkedin.com/in/alexander-jaeck">LinkedIn</a><a class="btn line" href="#top">Back to top</a></p>
+  <p class="note">The 3D models come from our group’s SOLIDWORKS files. The motor we’d buy is shown as a plain block.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="model.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
